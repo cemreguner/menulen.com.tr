@@ -2,120 +2,306 @@
 <html lang="tr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gizlilik Politikası - Menülen 🔒</title>
-    <meta name="description"
-        content="Menülen Gizlilik Politikası. Konum ve medya verilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu öğrenin.">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gizlilik Politikası - Menülen</title>
+    <meta name="description" content="Menülen gizlilik politikası. Konum ve medya verilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu öğrenin." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FE1D16" />
 
-    <link rel="stylesheet" href="styles.css?v=2.1">
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
+    
+    <link rel="stylesheet" href="/src/style.css">
 
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="canonical" href="https://www.menulen.com.tr/gizlilik-politikasi.html" />
+    <style>
+        /* Modern Design CSS */
+        :root {
+            --primary-color: #FE1D16;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-family: 'Noto Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfcfc;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* Navbar Styles (Basitleştirilmiş) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo img {
+            height: 32px;
+        }
+
+        /* Privacy Page Specifics */
+        .privacy-page {
+            padding: 120px 0 60px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .privacy-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .privacy-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .privacy-date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .privacy-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .privacy-intro {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .privacy-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .privacy-section h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .privacy-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .privacy-section p, .privacy-section ul li {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 0.8rem;
+        }
+
+        .privacy-section ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .privacy-contact {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .privacy-contact a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s;
+        }
+        
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: #fff;
+            padding: 2rem 0;
+            border-top: 1px solid #eee;
+            margin-top: 4rem;
+            text-align: center;
+            color: #888;
+        }
+        
+        @media (max-width: 768px) {
+            .privacy-content { padding: 1.5rem; }
+            .privacy-header h1 { font-size: 2rem; }
+        }
+    </style>
 </head>
 
 <body>
 
-    <header>
-        <a href="index.html">
-            <img src="menulen-logo.png" alt="Menülen Logo" class="logo-nav">
-        </a>
-        <nav id="main-nav">
-            <ul id="nav-links">
-                <li><a href="index.html">Ana Sayfa 🏠</a></li>
-                <li><a href="hakkimizda.html">Menülen Nedir? 🤔</a></li>
-                <li><a href="iletisim.html">İletişim 📬</a></li>
-                <li><a href="index.html#anasayfa" class="nav-button">İNDİR 📲</a></li>
-            </ul>
-            <div class="hamburger-menu" id="hamburger-icon">
-                &#9776; </div>
-        </nav>
-    </header>
-
-    <main>
-        <section class="section section-white content-page">
-            <h1>Gizlilik Politikası 🔒</h1>
-
-            <p><strong>Son Güncelleme:</strong> 08 Ocak 2026</p>
-
-            <p>Menülen ("Uygulama") olarak gizliliğinize önem veriyoruz. Bu Gizlilik Politikası, uygulamamızı
-                kullandığınızda verilerinizin nasıl toplandığını, kullanıldığını ve paylaşıldığını açıklar.</p>
-
-            <h2>1. Toplanan Bilgiler ve İzinler</h2>
-            <p>Hizmetimizi sağlayabilmek için aşağıdaki verileri topluyor ve işliyoruz:</p>
-
-            <h3>A. Konum Bilgileri (Location Data) 📍</h3>
-            <p>Uygulamamızın temel işlevi olan "çevredeki mekanları keşfetme" özelliğini sunabilmek için <strong>hassas
-                    konum verilerinizi (Fine Location)</strong> toplarız. Bu veriler, yalnızca uygulama kullanımdayken (ön
-                planda) harita üzerinde size en yakın restoranları ve kafeleri göstermek, arama sonuçlarını mesafeye
-                göre sıralamak ve navigasyon hizmeti sunmak amacıyla kullanılır. Konum verileriniz sunucularımızda
-                kalıcı olarak izlenmez veya kaydedilmez.</p>
-
-            <h3>B. Medya ve Görseller (Media & Images) 📸</h3>
-            <p>Uygulama içerisinde restoran menülerini paylaşabilmeniz veya profil fotoğrafı oluşturabilmeniz için
-                cihazınızın galerisine (veya kamerasına) erişim izni isteriz. Yalnızca sizin tarafınızdan seçilen
-                fotoğraflar sunucularımıza yüklenir ve işlenir. Bu izin, topluluk odaklı içerik üretimi (User Generated
-                Content) için zorunludur.</p>
-
-            <h3>C. Kişisel Bilgiler 👤</h3>
-            <p>Üyelik oluşturduğunuzda Ad, Soyad ve E-posta adresi gibi temel iletişim bilgileriniz toplanır. Bu
-                bilgiler, hesabınızı doğrulamak ve liderlik tablosu gibi sosyal özelliklerde sizi tanımlamak için
-                kullanılır.</p>
-
-            <h2>2. Bilgilerin Kullanımı</h2>
-            <p>Toplanan veriler şu amaçlarla kullanılır:</p>
-            <ul>
-                <li><strong>Mekan Keşfi:</strong> Konum veriniz kullanılarak etrafınızdaki mekanların menülerini ve
-                    fiyatlarını listelemek.</li>
-                <li><strong>İçerik Paylaşımı:</strong> Yüklediğiniz menü fotoğraflarını ve yorumları diğer kullanıcılarla
-                    paylaşarak topluluk odaklı bir rehber oluşturmak.</li>
-                <li><strong>Hesap Yönetimi:</strong> Profilinizi oluşturmak, favori mekanlarınızı kaydetmek ve
-                    puan/liderlik sistemini yürütmek.</li>
-            </ul>
-
-            <h2>3. Veri Paylaşımı</h2>
-            <p><strong>Diğer Kullanıcılar:</strong> Uygulamaya yüklediğiniz menü fotoğrafları, yaptığınız yorumlar ve
-                herkese açık profil bilgileriniz (Adınız ve Puanınız), diğer Menülen kullanıcıları tarafından
-                görüntülenebilir.</p>
-            <p><strong>Üçüncü Taraflar:</strong> Kişisel verileriniz (Konum, E-posta vb.) pazarlama amacıyla üçüncü
-                şahıslarla asla satılmaz veya paylaşılmaz.</p>
-
-            <h2>4. Veri Güvenliği ve Silme Hakkı</h2>
-            <p>Kişisel verileriniz endüstri standardı şifreleme yöntemleri ile korunmaktadır. Kullanıcılar, uygulama
-                içerisindeki "Hesabımı Sil" seçeneğini kullanarak veya aşağıdaki iletişim adresine e-posta göndererek
-                tüm verilerinin kalıcı olarak silinmesini talep etme hakkına sahiptir.</p>
-
-            <h2>5. İletişim</h2>
-            <p>Gizlilik politikamızla ilgili sorularınız veya veri silme talepleriniz için bizimle iletişime
-                geçebilirsiniz:<br>
-                E-posta: <a href="mailto:info@menulen.com">info@menulen.com</a></p>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-nav">
-                <a href="index.html">Ana Sayfa</a>
-                <a href="hakkimizda.html">Menülen Nedir?</a>
-                <a href="iletisim.html">İletişim</a>
-                <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./" class="logo">
+                <img src="/assets/logo.png" alt="Menülen Logo">
+                <span>Menülen</span>
+            </a>
             </div>
-            <div class="social-links">
-                <a href="https://www.instagram.com/menulencomtr" target="_blank">📸 Instagram</a>
+    </nav>
+
+    <section class="privacy-page">
+        <div class="container">
+            <a href="./" class="back-link">
+                <i data-lucide="arrow-left"></i>
+                Ana Sayfaya Dön
+            </a>
+
+            <div class="privacy-header">
+                <h1>Gizlilik Politikası</h1>
+                <p class="privacy-date">Son Güncelleme: 8 Ocak 2026</p>
             </div>
-            <div class="footer-bottom">
-                <p>© 2025 Menülen. Tüm hakları saklıdır.</p>
+
+            <div class="privacy-content">
+                <div class="privacy-intro">
+                    Menülen ("Uygulama") olarak gizliliğinize önem veriyoruz. Bu Gizlilik Politikası, uygulamamızı kullandığınızda verilerinizin nasıl toplandığını, kullanıldığını ve paylaşıldığını açıklar.
+                </div>
+
+                <div class="privacy-section">
+                    <h2>1. Toplanan Bilgiler ve İzinler</h2>
+                    <p>Hizmetimizi sağlayabilmek için aşağıdaki verileri topluyor ve işliyoruz:</p>
+
+                    <h3>A. Konum Bilgileri (Location Data) 📍</h3>
+                    <p>
+                        Uygulamamızın temel işlevi olan "çevredeki mekanları keşfetme" özelliğini sunabilmek için <strong>hassas konum verilerinizi (Fine Location)</strong> toplarız. Bu veriler, yalnızca uygulama kullanımdayken (ön planda) harita üzerinde size en yakın restoranları ve kafeleri göstermek, arama sonuçlarını mesafeye göre sıralamak ve navigasyon hizmeti sunmak amacıyla kullanılır. Konum verileriniz sunucularımızda kalıcı olarak izlenmez veya kaydedilmez.
+                    </p>
+
+                    <h3>B. Medya ve Görseller (Media & Images) 📸</h3>
+                    <p>
+                        Uygulama içerisinde restoran menülerini paylaşabilmeniz veya profil fotoğrafı oluşturabilmeniz için cihazınızın galerisine (veya kamerasına) erişim izni isteriz. Yalnızca sizin tarafınızdan seçilen fotoğraflar sunucularımıza yüklenir ve işlenir. Bu izin, topluluk odaklı içerik üretimi (User Generated Content) için zorunludur.
+                    </p>
+
+                    <h3>C. Kişisel Bilgiler 👤</h3>
+                    <p>
+                        Üyelik oluşturduğunuzda Ad, Soyad ve E-posta adresi gibi temel iletişim bilgileriniz toplanır. Bu bilgiler, hesabınızı doğrulamak ve liderlik tablosu gibi sosyal özelliklerde sizi tanımlamak için kullanılır.
+                    </p>
+                </div>
+
+                <div class="privacy-section">
+                    <h2>2. Bilgilerin Kullanımı</h2>
+                    <p>Toplanan veriler şu amaçlarla kullanılır:</p>
+                    <ul>
+                        <li><strong>Mekan Keşfi:</strong> Konum veriniz kullanılarak etrafınızdaki mekanların menülerini ve fiyatlarını listelemek.</li>
+                        <li><strong>İçerik Paylaşımı:</strong> Yüklediğiniz menü fotoğraflarını ve yorumları diğer kullanıcılarla paylaşarak topluluk odaklı bir rehber oluşturmak.</li>
+                        <li><strong>Hesap Yönetimi:</strong> Profilinizi oluşturmak, favori mekanlarınızı kaydetmek ve puan/liderlik sistemini yürütmek.</li>
+                    </ul>
+                </div>
+
+                <div class="privacy-section">
+                    <h2>3. Veri Paylaşımı</h2>
+                    <p>
+                        <strong>Diğer Kullanıcılar:</strong> Uygulamaya yüklediğiniz menü fotoğrafları, yaptığınız yorumlar ve herkese açık profil bilgileriniz (Adınız ve Puanınız), diğer Menülen kullanıcıları tarafından görüntülenebilir.
+                    </p>
+                    <p>
+                        <strong>Üçüncü Taraflar:</strong> Kişisel verileriniz (Konum, E-posta vb.) pazarlama amacıyla üçüncü şahıslarla asla satılmaz veya paylaşılmaz.
+                    </p>
+                </div>
+
+                <div class="privacy-section">
+                    <h2>4. Veri Güvenliği ve Silme Hakkı</h2>
+                    <p>
+                        Kişisel verileriniz endüstri standardı şifreleme yöntemleri ile korunmaktadır. Kullanıcılar, uygulama içerisindeki "Hesabımı Sil" seçeneğini kullanarak veya aşağıdaki iletişim adresine e-posta göndererek tüm verilerinin kalıcı olarak silinmesini talep etme hakkına sahiptir.
+                    </p>
+                </div>
+
+                <div class="privacy-contact">
+                    <h2>5. İletişim</h2>
+                    <p>
+                        Gizlilik politikamızla ilgili sorularınız veya veri silme talepleriniz için bizimle iletişime geçebilirsiniz:<br>
+                        E-posta: <a href="mailto:info@menulen.com">info@menulen.com</a>
+                    </p>
+                </div>
             </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Menülen. Tüm hakları saklıdır.</p>
         </div>
     </footer>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-        document.getElementById('hamburger-icon').addEventListener('click', function () {
-            document.getElementById('nav-links').classList.toggle('active');
+        // Fade in page when loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('loaded');
+        });
+        
+        // Initialize Lucide icons
+        window.addEventListener('load', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
         });
     </script>
-
 </body>
-
 </html>
