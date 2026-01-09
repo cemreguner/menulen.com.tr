@@ -205,16 +205,19 @@ body {
   align-items: center;
 }
 
-.app-store-badge {
+.app-store-badge,
+.google-play-badge {
   display: inline-block;
 }
 
-.app-store-badge img {
+.app-store-badge img,
+.google-play-badge img {
   height: 60px;
   width: auto;
 }
 
-.app-store-badge:hover {
+.app-store-badge:hover,
+.google-play-badge:hover {
   opacity: 0.9;
 }
 
@@ -718,16 +721,19 @@ body {
   flex-wrap: wrap;
 }
 
-.app-store-badge-large {
+.app-store-badge-large,
+.google-play-badge-large {
   display: inline-block;
 }
 
-.app-store-badge-large img {
+.app-store-badge-large img,
+.google-play-badge-large img {
   height: 75px;
   width: auto;
 }
 
-.app-store-badge-large:hover {
+.app-store-badge-large:hover,
+.google-play-badge-large:hover {
   opacity: 0.9;
 }
 
